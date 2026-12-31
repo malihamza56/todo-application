@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My daily Tasks</title>
+    <title>My Daily Tasks</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
@@ -22,7 +22,7 @@
 
         <div>
           <h1 class="text-3xl font-bold">
-            Todo <span class="text-lime-400">Application</span>
+            My Daily <span class="text-lime-400">Tasks</span>
           </h1>
           <p class="text-gray-400">Plan • Organize • Get Things Done</p>
         </div>
@@ -33,204 +33,178 @@
       </div>
     </header>
 
-    <!-- Add Task Form -->
-    <section
-      class="mx-8 mt-8 p-6 bg-slate-900 border border-green-800 rounded-xl"
-    >
-      <h2 class="text-2xl font-bold mb-5 text-lime-400">+ Add New Task</h2>
+    <main>
+      <!-- Add Task Form -->
+      <section
+        class="mx-8 mt-8 p-6 bg-slate-900 border border-green-800 rounded-xl"
+      >
+        <h2 class="text-2xl font-bold mb-5 text-lime-400">+ Add New Task</h2>
 
-      <form action="#" class="flex flex-wrap gap-4">
-        <input
-          id="title"
-          type="text"
-          placeholder="Enter task title"
-          class="flex-1 min-w-48 p-3 rounded-lg bg-slate-800 border border-slate-700 focus:outline-none focus:border-lime-400"
-        />
+        <form action="#" class="flex flex-col md:flex-row md:flex-wrap gap-4">
+          <input
+            id="title"
+            type="text"
+            placeholder="Enter task title"
+            class="md:flex-1 min-w-48 p-3 rounded-lg bg-slate-800 border border-slate-700 focus:outline-none focus:border-lime-400"
+          />
 
-        <input
-          id="date"
-          type="date"
-          class="p-3 rounded-lg bg-slate-800 border border-slate-700 text-white"
-        />
+          <input
+            id="date"
+            type="date"
+            class="p-3 rounded-lg bg-slate-800 border border-slate-700 text-white"
+          />
 
-        <select
-          id="priority"
-          name="priority"
-          class="p-3 rounded-lg bg-slate-800 border border-slate-700 text-white"
+          <select
+            id="priority"
+            name="priority"
+            class="p-3 rounded-lg bg-slate-800 border border-slate-700 text-white"
+          >
+            <option value="" disabled selected>Select Priority</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+
+          <button
+            type="submit"
+            class="px-7 py-3 bg-lime-400 text-black font-bold rounded-lg hover:bg-lime-300"
+          >
+            + Add Task
+          </button>
+        </form>
+      </section>
+
+      <!-- Filter Buttons -->
+      <section class="flex gap-3 mx-8 mt-6">
+        <button
+          class="px-6 py-3 bg-lime-400 text-black font-semibold rounded-full"
         >
-          <option value="" disabled selected>Select Priority</option>
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
-        </select>
+          All (5)
+        </button>
 
         <button
-          type="submit"
-          class="px-7 py-3 bg-lime-400 text-black font-bold rounded-lg hover:bg-lime-300"
+          class="px-6 py-3 bg-slate-800 text-white rounded-full hover:bg-slate-700"
         >
-          + Add Task
+          Active (4)
         </button>
-      </form>
-    </section>
 
-    <!-- Filter Buttons -->
-    <section class="flex gap-3 mx-8 mt-6">
-      <button
-        class="px-6 py-3 bg-lime-400 text-black font-semibold rounded-full"
-      >
-        All (5)
-      </button>
-
-      <button
-        class="px-6 py-3 bg-slate-800 text-white rounded-full hover:bg-slate-700"
-      >
-        Active (4)
-      </button>
-
-      <button
-        class="px-6 py-3 bg-slate-800 text-white rounded-full hover:bg-slate-700"
-      >
-        Completed (1)
-      </button>
-    </section>
-
-    <!-- Task List -->
-    <section class="mx-8 mt-6 space-y-3">
-      <!-- Task 1: High Priority -->
-      <div
-        class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
-      >
-        <div class="flex items-center gap-4">
-          <input type="checkbox" class="w-5 h-5 accent-lime-400" />
-          <span class="text-lg font-semibold">Complete Web Project</span>
-        </div>
-
-        <span
-          class="px-4 py-2 bg-red-900 text-red-400 rounded-full font-semibold"
+        <button
+          class="px-6 py-3 bg-slate-800 text-white rounded-full hover:bg-slate-700"
         >
-          High
-        </span>
+          Completed (1)
+        </button>
+      </section>
 
-        <span class="text-gray-400">Dec 25, 2026</span>
-
-        <div class="flex gap-2">
-          <button class="px-4 py-2 bg-slate-700 rounded-lg hover:bg-slate-600">
-            Edit
-          </button>
-          <button
-            class="px-4 py-2 bg-red-900 text-red-300 rounded-lg hover:bg-red-800"
+      <!-- Task List -->
+      <section class="mx-8 mt-6">
+        <ul class="space-y-3">
+          <!-- Task 1: High Priority -->
+          <li
+            class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
           >
-            Delete
-          </button>
-        </div>
-      </div>
+            <div class="flex items-center gap-4">
+              <input type="checkbox" class="w-5 h-5 accent-lime-400" />
+              <span class="text-lg font-semibold">Complete Web Project</span>
+            </div>
 
-      <!-- Task 2: Medium Priority -->
-      <div
-        class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
-      >
-        <div class="flex items-center gap-4">
-          <input type="checkbox" class="w-5 h-5 accent-lime-400" />
-          <span class="text-lg font-semibold">Study Data Structures</span>
-        </div>
+            <span
+              class="px-4 py-2 bg-red-900 text-red-400 rounded-full font-semibold"
+            >
+              High
+            </span>
 
-        <span
-          class="px-4 py-2 bg-yellow-900 text-yellow-400 rounded-full font-semibold"
-        >
-          Medium
-        </span>
+            <span class="text-gray-400">Dec 25, 2026</span>
 
-        <span class="text-gray-400">Dec 27, 2026</span>
+            <div class="flex gap-2">
+              <button class="px-4 py-2 bg-slate-700 rounded-lg hover:bg-slate-600">
+                Edit
+              </button>
+              <button
+                class="px-4 py-2 bg-red-900 text-red-300 rounded-lg hover:bg-red-800"
+              >
+                Delete
+              </button>
+            </div>
+          </li>
 
-        <div class="flex gap-2">
-          <button class="px-4 py-2 bg-slate-700 rounded-lg">Edit</button>
-          <button class="px-4 py-2 bg-red-900 text-red-300 rounded-lg">
-            Delete
-          </button>
-        </div>
-      </div>
+          <!-- Task 2: Medium Priority -->
+          <li
+            class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
+          >
+            <div class="flex items-center gap-4">
+              <input type="checkbox" class="w-5 h-5 accent-lime-400" />
+              <span class="text-lg font-semibold">Study Data Structures</span>
+            </div>
 
-      <!-- Task 3: Low Priority -->
-      <div
-        class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
-      >
-        <div class="flex items-center gap-4">
-          <input type="checkbox" class="w-5 h-5 accent-lime-400" />
-          <span class="text-lg font-semibold">Go to Gym</span>
-        </div>
+            <span
+              class="px-4 py-2 bg-yellow-900 text-yellow-400 rounded-full font-semibold"
+            >
+              Medium
+            </span>
 
-        <span
-          class="px-4 py-2 bg-green-900 text-green-400 rounded-full font-semibold"
-        >
-          Low
-        </span>
+            <span class="text-gray-400">Dec 27, 2026</span>
 
-        <span class="text-gray-400">Dec 24, 2026</span>
+            <div class="flex gap-2">
+              <button class="px-4 py-2 bg-slate-700 rounded-lg">Edit</button>
+              <button class="px-4 py-2 bg-red-900 text-red-300 rounded-lg">
+                Delete
+              </button>
+            </div>
+          </li>
 
-        <div class="flex gap-2">
-          <button class="px-4 py-2 bg-slate-700 rounded-lg">Edit</button>
-          <button class="px-4 py-2 bg-red-900 text-red-300 rounded-lg">
-            Delete
-          </button>
-        </div>
-      </div>
+          <!-- Task 3: Low Priority -->
+          <li
+            class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
+          >
+            <div class="flex items-center gap-4">
+              <input type="checkbox" class="w-5 h-5 accent-lime-400" />
+              <span class="text-lg font-semibold">Go to Gym</span>
+            </div>
 
-      <!-- Task 4: Completed Task -->
-      <div
-        class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
-      >
-        <div class="flex items-center gap-4">
-          <input type="checkbox" checked class="w-5 h-5 accent-lime-400" />
-          <span class="text-lg font-semibold text-gray-500 line-through">
-            Read AI Research Paper
-          </span>
-        </div>
+            <span
+              class="px-4 py-2 bg-green-900 text-green-400 rounded-full font-semibold"
+            >
+              Low
+            </span>
 
-        <span
-          class="px-4 py-2 bg-yellow-900 text-yellow-400 rounded-full font-semibold"
-        >
-          Medium
-        </span>
+            <span class="text-gray-400">Dec 24, 2026</span>
 
-        <span class="text-gray-500">Dec 26, 2026</span>
+            <div class="flex gap-2">
+              <button class="px-4 py-2 bg-slate-700 rounded-lg">Edit</button>
+              <button class="px-4 py-2 bg-red-900 text-red-300 rounded-lg">
+                Delete
+              </button>
+            </div>
+          </li>
 
-        <div class="flex gap-2">
-          <button class="px-4 py-2 bg-slate-700 rounded-lg">Edit</button>
-          <button class="px-4 py-2 bg-red-900 text-red-300 rounded-lg">
-            Delete
-          </button>
-        </div>
-      </div>
+          <!-- Task 4: Completed Task -->
+          <li
+            class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
+          >
+            <div class="flex items-center gap-4">
+              <input type="checkbox" checked class="w-5 h-5 accent-lime-400" />
+              <span class="text-lg font-semibold text-gray-500 line-through">
+                Read AI Research Paper
+              </span>
+            </div>
 
-      <!-- Task 5: High Priority -->
-      <div
-        class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
-      >
-        <div class="flex items-center gap-4">
-          <input type="checkbox" class="w-5 h-5 accent-lime-400" />
-          <span class="text-lg font-semibold">Prepare for Exams</span>
-        </div>
+            <span
+              class="px-4 py-2 bg-yellow-900 text-yellow-400 rounded-full font-semibold"
+            >
+              Medium
+            </span>
 
-        <span
-          class="px-4 py-2 bg-red-900 text-red-400 rounded-full font-semibold"
-        >
-          High
-        </span>
+            <span class="text-gray-500">Dec 26, 2026</span>
 
-        <span class="text-gray-400">Dec 23, 2026</span>
+            <div class="flex gap-2">
+              <button class="px-4 py-2 bg-slate-700 rounded-lg">Edit</button>
+              <button class="px-4 py-2 bg-red-900 text-red-300 rounded-lg">
+                Delete
+              </button>
+            </div>
+          </li>
 
-        <div class="flex gap-2">
-          <button class="px-4 py-2 bg-slate-700 rounded-lg">Edit</button>
-          <button class="px-4 py-2 bg-red-900 text-red-300 rounded-lg">
-            Delete
-          </button>
-        </div>
-      </div>
-    </section>
-    <footer
-      class="border-t border-gray-700 p-4 text-center text-sm text-gray-400 md:p-6 md:text-base"
-    >
-      <p>My Daily Tasks</p>
-    </footer>
-  </body>
-</html>
+          <!-- Task 5: High Priority -->
+          <li
+            class="flex flex-wrap items-center justify-between gap-4 p-5 bg-slate-900 border border-slate-800 rounded-xl"
+          >
