@@ -1,46 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Todo Application</title>
-</head>
-<body>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-950" class="text-white" class="min-h-screen">
     <!-- header section added -->
-    <header> 
-        <div class="app-logo">
-            <img src="assets/Neon Todo App Logo.png" alt="Application Logo" style="height: 100px; width: 100px;">
-        </div>
+    <header>
+      <div class="app-logo">
+        <img
+          src="assets/Neon Todo App Logo.png"
+          alt="Application Logo"
+          style="height: 100px; width: 100px"
+        />
+      </div>
 
-        <div id="label"><strong>Todo Application</strong></h1>
-            <span>Plan</span><span>organize</span><span>Get Things done</span>
-        </div>
+      <div id="label">
+        <h1><strong>Todo Application</strong></h1>
+        <span>Plan</span>
+        <span>Organize</span>
+        <span>Get Things Done</span>
+      </div>
     </header>
 
     <section class="tasks-input">
-        <!-- input tasks form -->
-        <form action="#">
-            
-            <label for="title"><h1>+ Add New Tasks</h1></label>
-            <input id="title" type="text" placeholder="Enter task title">
-            <label for="date">Select date</label>
-            <input id="date" type="date">
-            <label for="priority">Enter Priority</label>
-            <select name="" id="priority">
-                <option value="" disabled>Select Priority</option>
-                <option value="High">High</option>
-                <option value="Medium">Medium</option>
-                <option value="Low">Low</option>
-            </select>
-            <!-- tasks add btn  -->
-            <button class="btn add-task">Confirm task</button>
-    </form>
-</section>
-<!-- filteration btns -->
-<section class="filteration">
-    <button class="btn filetered-btn filtered-btn-all"></button>
-    <button class="btn filtered-btn filtered-btn-active "></button>
-    <button class="btn filtered-btn filtered-btn-completed"></button>
-</section>
-</body>
+      <!-- input tasks form -->
+      <form action="#">
+        <label for="title"><h1>+ Add New Tasks</h1></label>
+        <input id="title" type="text" placeholder="Enter task title" />
+        <label for="date">Select date</label>
+        <input id="date" type="date" />
+        <label for="priority">Enter Priority</label>
+        <select name="priority" id="priority" required>
+          <option value="" disabled selected>Select Priority</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </form>
+    </section>
+    <!-- filteration btns -->
+    <section class="filteration">
+      <button class="btn filetered-btn filtered-btn-all"></button>
+      <button class="btn filtered-btn filtered-btn-active"></button>
+      <button class="btn filtered-btn filtered-btn-completed"></button>
+    </section>
+  </body>
 </html>
